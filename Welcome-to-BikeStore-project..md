@@ -1,5 +1,8 @@
 Welcome to the bikeStore wiki!
 
+This project was made with Java 17, SpringBoot, MongoDB and Docker. It's a simple project to scale and test different features of Mongo and SpringBoot into dockerized environment.
+
+To run this project follow the following steps:
 Initialize containers.
 
 1)Open the project and step on the root.
