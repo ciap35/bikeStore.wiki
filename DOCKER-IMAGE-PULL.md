@@ -15,34 +15,9 @@ Pull the BikeStore application image from Docker Hub:
 
 Step 2: Create the Docker Compose File
 #In your project directory, create a docker-compose.yml file with the following content:
+Take the compose.yml from the root 
+![image](https://github.com/user-attachments/assets/81bc0985-7a3b-4e3e-9e57-b0c1beddaede)
 
-yaml
-Copy code
-services:
-  mongodb:
-    image: 'mongo:latest'
-    container_name: mongodb
-    environment:
-      - MONGO_INITDB_DATABASE=bikeStore
-      - MONGO_INITDB_ROOT_PASSWORD=secret
-      - MONGO_INITDB_ROOT_USERNAME=root
-    ports:
-      - '27017:27017'
-    volumes:
-      - mongodb_data:/data/db
-
-  bikestore-app:
-    image: 'ciap35/biker-shop:v1.0'  # Remote image from Docker Hub
-    container_name: bikestore-app
-    ports:
-      - '8080:8080'
-    environment:
-      SPRING_DATA_MONGODB_URI: mongodb://root:secret@mongodb:27017/bikeStore?authSource=admin
-    depends_on:
-      - mongodb
-
-volumes:
-  mongodb_data:
 
 Step 3: Start the Containers
 In the terminal, navigate to the directory where the docker-compose.yml file is located.
